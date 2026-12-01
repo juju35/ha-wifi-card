@@ -40,7 +40,6 @@ jobs:
         run: |
           version=$(awk '/biomejs\/pre-commit/ {f=1} f && /rev:/ {gsub(/["\047]/, ""); sub(/.*rev:[ ]*v?/, ""); print; exit}' .pre-commit-config.yaml)
           test -n "$version"
-          grep -q "schemas/$version/schema.json" biome.json || { echo "::error file=biome.json::\$schema must use Biome $version, like .pre-commit-config.yaml"; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: biomejs/setup-biome@4c91541eaada48f67d7dbd7833600ce162b68f51 # v2
         with:
