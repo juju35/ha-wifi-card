@@ -115,9 +115,14 @@ async function mount(browser, s, icons, hass) {
   return page;
 }
 
+// --disable-partial-raster: a repaint redraws whole tiles. With partial raster, only the changed area of a tile is
+// redrawn over its previous content, so anti-aliased edges depended on the frames drawn before (CI timing).
+const launch = () =>
+  chromium.launch({ args: ["--disable-partial-raster"], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
+
 // Renders each shot { file, type, theme, width, config, hass?, after? } into screenshots/<file>.png.
 export async function render(shots, { icons = {}, hass = {} } = {}) {
-  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  const browser = await launch();
   for (const s of shots) {
     // A new page each time: the card script declares top-level classes that can't be injected twice in one realm.
     const page = await mount(browser, s, icons, hass);
@@ -156,18 +161,18 @@ const decodedFrames = (file) =>
     .filter((line) => line && !line.startsWith("#"))
     .join("\n");
 
-// Pauses every animation of the page (shadow trees included) at `frac` of the period.
+// Pauses every animation of the page (shadow trees included) at `frac` of the period. The animations are taken from
+// each root (document, shadow roots): Element.getAnimations() leaves out those of ::before / ::after, which then kept
+// running and were caught at any phase; a root's getAnimations() includes them.
 const freeze = (page, frac) =>
   page.evaluate(
     ({ f, period }) => {
-      const walk = (node, out) => {
-        for (const el of node.querySelectorAll("*")) {
-          out.push(...el.getAnimations());
-          if (el.shadowRoot) walk(el.shadowRoot, out);
-        }
+      const walk = (root, out) => {
+        for (const a of root.getAnimations()) out.add(a);
+        for (const el of root.querySelectorAll("*")) if (el.shadowRoot) walk(el.shadowRoot, out);
         return out;
       };
-      for (const a of walk(document, [])) {
+      for (const a of walk(document, new Set())) {
         a.pause();
         a.currentTime = 3 * period + f * period;
       }
@@ -179,7 +184,7 @@ const freeze = (page, frac) =>
 // of the page around it, at 1x, a palette computed from its frames (deterministic). The file in place is only
 // replaced when its decoded frames differ.
 export async function record(gifs, { icons = {}, hass = {} } = {}) {
-  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  const browser = await launch();
   for (const g of gifs) {
     const page = await mount(browser, g, icons, hass);
     await page.waitForTimeout(400);
