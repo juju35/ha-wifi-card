@@ -11,6 +11,20 @@ import { WIFI_BANNER_STYLE, WIFI_BRAND_STYLE, WIFI_PILL_STYLE, WIFI_STATUS_CLASS
 import { QRCodeModel, QRErrorCorrectLevel } from "./qr-code-engine.js";
 import { SECURITY_KEYS, wifiQrEntityValue, wifiQrEsc, wifiQrLang, wifiQrMinVersion, wifiQrSecurity, wifiQrString, wifiQrT } from "./i18n-helpers.js";
 
+// A text's whole width (px, fractional), cut or not: its text measured by a range, which neither the ellipsis nor the
+// box clips — scrollWidth and clientWidth are whole pixels, so a text cut by less than one went unseen.
+export function wifiTextWidth(el) {
+  var w = 0;
+  try {
+    var range = el.ownerDocument.createRange();
+    range.selectNodeContents(el);
+    w = range.getBoundingClientRect().width;
+  } catch {
+    // No range (an old engine): the box's measures below.
+  }
+  return Math.max(w, el.scrollWidth > el.clientWidth ? el.scrollWidth : el.getBoundingClientRect().width);
+}
+
 export function wifiPlacePill(head, row, ground) {
   if (!head) return;
   head.removeAttribute('data-wrap');
@@ -20,13 +34,13 @@ export function wifiPlacePill(head, row, ground) {
   if (!text?.getBoundingClientRect || text.getBoundingClientRect().width <= 1) return;
   var name = row.querySelector(':scope > .name');
   var gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-  var title = name && name.textContent ? (name.scrollWidth > name.clientWidth ? name.scrollWidth : name.getBoundingClientRect().width) + gap : 0;
-  if (title + pill.getBoundingClientRect().width <= row.getBoundingClientRect().width + 0.5) return;
+  var title = name && name.textContent ? wifiTextWidth(name) + gap : 0;
+  if (title + pill.getBoundingClientRect().width <= row.getBoundingClientRect().width + 0.05) return;
   head.setAttribute('data-wrap', '');
   var box = row.parentElement.getBoundingClientRect();
   var frame = head.getBoundingClientRect();
   var out = ground && (box.bottom > ground.getBoundingClientRect().top + 0.5 || box.top < frame.top - 0.5);
-  if (text.scrollWidth > text.clientWidth + 0.5 || out) {
+  if (wifiTextWidth(text) > text.getBoundingClientRect().width + 0.05 || out) {
     head.removeAttribute('data-wrap');
     head.setAttribute('data-dot', '');
   }
@@ -362,7 +376,8 @@ export class WifiQrCard extends HTMLElement {
   connectedCallback() {
     if (typeof ResizeObserver === 'function') {
       this._resize ??= new ResizeObserver((entries) => {
-        var w = Math.round(entries[entries.length - 1].contentRect.width);
+        // The exact width: a CSS breakpoint crossed by a fraction of a pixel changes the header too.
+        var w = entries[entries.length - 1].contentRect.width;
         if (w === this._fitWidth) return;
         this._fitWidth = w;
         cancelAnimationFrame(this._fitFrame);
