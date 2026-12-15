@@ -86,6 +86,7 @@ export class WifiQrCardEditor extends HTMLElement {
           },
         ],
       },
+      { name: 'color', selector: { text: {} } },
       {
         name: 'language',
         selector: {

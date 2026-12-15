@@ -18,6 +18,8 @@ export default {
   ed_title_helper: 'Nechajte prázdne pre predvolený názov',
   ed_password_helper: 'Netreba, ak je zabezpečenie „Žiadne“',
   ed_qr_size_helper: 'Vrátane tichej zóny — predvolene 176 px',
+  ed_color: 'Akcentová farba',
+  ed_color_helper: 'Farba CSS (napr. #64B5F6). Nechajte ju svetlú, aby sa QR kód dal naskenovať',
   ed_language_helper: 'Nechajte prázdne, ak chcete používať jazyk Home Assistant',
   ed_logo: 'Zobraziť logo Wi-Fi',
   ed_show_title: 'Zobraziť názov',

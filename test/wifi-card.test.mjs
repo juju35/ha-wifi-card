@@ -713,7 +713,7 @@ test("mini card: one compact row, QR thumbnail and detail button, never the pass
   // The thumbnail: the big QR code's colours, a rounded 64 px tile, a button to the full screen QR (its dialog).
   assert.match(html, /<div class="thumb" id="qr" role="button" tabindex="0" title="Enlarge QR code" aria-label="Enlarge QR code"><svg aria-hidden="true" [^>]*width="64"/);
   assert.match(html, /<dialog id="zoom" aria-label="Enlarge QR code"><svg /);
-  assert.match(cssRule(html, ".thumb"), /width: 64px; height: 64px; background: #64B5F6; border-radius: 8px;/);
+  assert.match(cssRule(html, ".thumb"), /width: 64px; height: 64px; background: var\(--wq-accent, #64B5F6\); border-radius: 8px;/);
   assert.match(html, /<button class="zoom" id="zbtn" title="Show the full card" aria-label="Show the full card"><ha-icon icon="mdi:arrow-expand">/);
   assert.match(cssRule(html, ".zoom"), /all: unset;[^}]*width: 24px; height: 24px;[^}]*border-radius: 50%;[^}]*color: var\(--secondary-text-color\);/);
   assert.doesNotMatch(cssRule(html, ".zoom"), /background/);
@@ -1172,6 +1172,71 @@ test("show_hint: false drops the hint line only", () => {
   assert.match(renderWith({}), /<div class="hint">/);
 });
 
+test("color: accent colour for the QR code, header badge and status pill; light default kept otherwise", () => {
+  // Default: no accent variable is declared, so the stylesheet keeps its fixed light blue untouched.
+  const def = renderWith({});
+  assert.doesNotMatch(def, /:host \{[^}]*--wq-accent:/);
+  assert.match(def, /<rect [^>]*fill="#64B5F6"\/>/);
+  assert.match(cssRule(def, ".qr-wrap"), /background: var\(--wq-accent, #64B5F6\)/);
+  assert.match(cssRule(def, ".badge"), /--c: var\(--wq-accent, #64B5F6\)/);
+  // Custom colour: declared on the host, applied to the QR SVG background and the tile.
+  const html = renderWith({ color: "#2ecc71" });
+  assert.match(html, /:host \{[^}]*--wq-accent: #2ecc71; --wq-accent-night: color-mix\(in srgb, #2ecc71 60%, #fff\);/);
+  assert.match(html, /<rect [^>]*fill="#2ecc71"\/>/);
+  assert.match(html, /<path fill="#000" d="/, "the modules stay black");
+  assert.match(cssRule(html, ".qr-wrap"), /background: var\(--wq-accent, #64B5F6\)/);
+  assert.match(cssRule(html, "dialog"), /background: var\(--wq-accent, #64B5F6\)/);
+  // The banner's secured waves and the brand logo follow the accent; status colours still win.
+  assert.match(html, /--st: var\(--wq-accent, #2f80ed\);/);
+  assert.match(html, /\.banner\.night \{[^}]*--st: var\(--wq-accent-night, #8fbaff\);/);
+  assert.match(html, /\.banner\.st-warn \{ --st: #d48806; \}/);
+  assert.match(html, /\.brand \{[^}]*color: var\(--wq-accent, #1e88e5\);/);
+  // A named or functional CSS colour is accepted; everything that could break the style block is refused.
+  assert.match(renderWith({ color: "teal" }), /--wq-accent: teal;/);
+  assert.match(renderWith({ color: "rgb(46, 204, 113)" }), /--wq-accent: rgb\(46, 204, 113\);/);
+  for (const bad of ["#fff; } body { display: none", "red\n--x: 1", "</style>", 42, "not a colour"]) {
+    assert.throws(() => renderWith({ color: bad }), /color must be a CSS colour/, String(bad));
+  }
+  // The mini card carries the same accent on its thumbnail, dialog and badge.
+  const mini = stubMini({ color: "#2ecc71" }).card.shadowRoot.innerHTML;
+  assert.match(mini, /:host \{ height: 100%; --wq-accent: #2ecc71;/);
+  assert.match(mini, /<rect [^>]*fill="#2ecc71"\/>/);
+  assert.match(cssRule(mini, ".thumb"), /background: var\(--wq-accent, #64B5F6\)/);
+  assert.match(cssRule(mini, "dialog"), /background: var\(--wq-accent, #64B5F6\)/);
+});
+
+test("color: changing it rebuilds the QR SVG; a re-render with the same colour reuses it", () => {
+  const { card, els } = stubCard();
+  let builds = 0;
+  card._buildQrSvg = function (text, size, color) {
+    builds++;
+    return WifiQrCard.prototype._buildQrSvg.call(this, text, size, color);
+  };
+  card.setConfig({ ssid: "Box", password: "secret", color: "#2ecc71" });
+  card.hass = { language: "en" };
+  assert.equal(builds, 1);
+  els.btn.onclick();
+  card.hass = { language: "fr" };
+  assert.equal(builds, 1, "same colour: QR reused");
+  card.setConfig({ ssid: "Box", password: "secret", color: "#f4d35e" });
+  assert.equal(builds, 2, "new colour: QR rebuilt");
+  card.setConfig({ ssid: "Box", password: "secret" });
+  assert.equal(builds, 3, "back to the default blue: QR rebuilt");
+});
+
+test("editor: both cards expose the color field", () => {
+  for (const Ed of [WifiQrCardEditor, WifiQrMiniCardEditor]) {
+    const ed = new Ed();
+    ed._form = {};
+    ed._hass = { language: "en" };
+    ed._config = { type: "custom:wifi-qr-card", ssid: "Box", password: "secret" };
+    ed._render();
+    assert.ok(ed._form.schema.some((f) => f.name === "color"), Ed.name);
+    assert.equal(ed._form.computeLabel({ name: "color" }), "Accent colour");
+    assert.match(ed._form.computeHelper({ name: "color" }), /#64B5F6/);
+  }
+});
+
 // ── Illustrated header ────────────────────────────────────────────────────────
 
 test("banner: 90 px, parquet strip, router scene, QR code icon with the WiFi logo badge", () => {
@@ -1445,4 +1510,32 @@ test("the status pill is measured only once <ha-card> has drawn its content", as
   const once = asked.length;
   card._fitPill();
   assert.equal(asked.length, once * 2, "then measured right away, with no wait");
+});
+
+test("dark or transparent accents keep black QR modules visible on both cards", () => {
+  for (const color of ["#000000", "#747474", "black", "transparent", "rgba(255,255,255,0.2)"]) {
+    for (const html of [renderWith({ color }), stubMini({ color }).card.shadowRoot.innerHTML]) {
+      assert.ok(html.includes(`--wq-accent: ${color};`));
+      assert.match(html, /<rect [^>]*fill="#fff"\/><path fill="#000"/);
+    }
+  }
+  assert.match(renderWith({ color: "#757575" }), /<rect [^>]*fill="#757575"/);
+});
+
+test("CSS colours are sampled once per cached QR and translucent samples fall back to white", () => {
+  const { ctx, WifiQrCard } = loadCard();
+  let samples = 0;
+  let data = [46, 204, 113, 255];
+  ctx.document.createElement = () => ({
+    getContext: () => ({ fillRect() {}, getImageData() { samples++; return { data }; } }),
+  });
+  const card = new WifiQrCard();
+  card._config = { color: "rgb(46, 204, 113)" };
+  const svg = card._qrSvg("hello", 176);
+  assert.ok(svg.includes('fill="rgb(46, 204, 113)"'));
+  assert.equal(card._qrSvg("hello", 176), svg);
+  assert.equal(samples, 1);
+  data = [255, 255, 255, 128];
+  card._config.color = "rgba(255,255,255,0.5)";
+  assert.ok(card._qrSvg("hello", 176).includes('fill="#fff"'));
 });

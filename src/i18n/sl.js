@@ -18,6 +18,8 @@ export default {
   ed_title_helper: 'Pustite prazno za privzeti naslov',
   ed_password_helper: 'Ni potrebno, ko je varnost »Brez«',
   ed_qr_size_helper: 'Vključno s tiho cono — privzeto 176 px',
+  ed_color: 'Barva poudarka',
+  ed_color_helper: 'Barva CSS (npr. #64B5F6). Naj bo svetla, da se koda QR lahko skenira',
   ed_language_helper: 'Pustite prazno, da se uporabi jezik Home Assistant',
   ed_logo: 'Pokaži logotip Wi-Fi',
   ed_show_title: 'Prikaži naslov',

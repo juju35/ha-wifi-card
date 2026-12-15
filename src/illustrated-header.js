@@ -30,8 +30,8 @@ export function wifiQrIsNight(hass, config) {
 // The banner's styles, day and night, shared by both cards. The icon's colour is the status colour.
 export var WIFI_BANNER_STYLE = `
         .banner { position: relative; overflow: hidden; height: 90px; flex: none; container-type: inline-size; box-sizing: border-box;
-                  background: #f2eee8; color: #0d2a45; --st: #2f80ed; }
-        .banner.night { background: #2a2f3d; color: #fff; --st: #8fbaff; }
+                  background: #f2eee8; color: #0d2a45; --st: var(--wq-accent, #2f80ed); }
+        .banner.night { background: #2a2f3d; color: #fff; --st: var(--wq-accent-night, #8fbaff); }
         .banner.st-warn { --st: #d48806; } .banner.night.st-warn { --st: #ffc046; }
         .banner.st-err { --st: #d93025; } .banner.night.st-err { --st: #ff8a80; }
         .banner .scene { position: absolute; right: 0; bottom: 10px; height: 80px; width: min(200px, 62%); }
@@ -75,7 +75,7 @@ export var WIFI_PILL_STYLE = `
         .titles { display: flex; flex-direction: column; min-width: 4ch; }
         .trow { display: flex; align-items: center; gap: 8px; min-width: 0; }
         .trow .name { flex: 0 1 auto; min-width: 0; }
-        .chip { --c: ${WIFI_BLUE}; display: inline-flex; align-items: center; gap: 4px; flex: none; max-width: 100%; box-sizing: border-box;
+        .chip { --c: var(--wq-accent, ${WIFI_BLUE}); display: inline-flex; align-items: center; gap: 4px; flex: none; max-width: 100%; box-sizing: border-box;
                 padding: 1px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; line-height: 16px; white-space: nowrap; overflow: hidden;
                 background: color-mix(in srgb, var(--c) 15%, transparent); color: color-mix(in srgb, var(--c) 40%, var(--primary-text-color, #212121)); }
         .st-warn .chip { --c: var(--warning-color, #ffa600); }
@@ -95,6 +95,6 @@ export var WIFI_PILL_STYLE = `
 export var WIFI_BRAND_STYLE = `
         .badge { position: relative; }
         .brand { position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; border-radius: 5px; padding: 2px; box-sizing: border-box;
-                 display: grid; place-items: center; background: #fff; color: #1e88e5;
+                 display: grid; place-items: center; background: #fff; color: var(--wq-accent, #1e88e5);
                  box-shadow: 0 0 0 1px var(--divider-color, rgba(0,0,0,.12)), 0 0 0 2px var(--card-background-color, #fff); }
         .brand .logo { width: 100%; height: 100%; display: block; }`;

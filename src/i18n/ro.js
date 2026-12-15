@@ -18,6 +18,8 @@ export default {
   ed_title_helper: 'Lăsați gol pentru titlul implicit',
   ed_password_helper: 'Nu este necesară când securitatea este „Niciuna”',
   ed_qr_size_helper: 'Zona liniștită inclusă — implicit 176 px',
+  ed_color: 'Culoare de accent',
+  ed_color_helper: 'Culoare CSS (ex. #64B5F6). Păstreaz-o deschisă pentru ca codul QR să poată fi scanat',
   ed_language_helper: 'Lăsați gol pentru a folosi limba din Home Assistant',
   ed_logo: 'Afișează sigla Wi-Fi',
   ed_show_title: 'Afișează titlul',

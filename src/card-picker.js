@@ -71,5 +71,16 @@ export var WIFI_QR_CARD_VERSION = '__VERSION__';
 // behind the black modules to scan reliably whatever the theme (dark themes included), and the
 // header badge reuses it as the card's brand colour, like the Wero card's yellow.
 export var WIFI_BLUE = '#64B5F6';
+// `color`: an optional accent colour (a CSS colour) overriding WIFI_BLUE. It is written into the card's stylesheet, so
+// only a single plain colour is accepted — no rule or quote that could close the declaration or the style block.
+export function wifiQrColor(value) {
+  if (value == null || value === '') return null;
+  var s = String(value).trim();
+  var ok = s.length <= 64 && !/[;{}<>\\"'\n\r]/.test(s);
+  if (ok && typeof CSS !== 'undefined' && CSS.supports) ok = CSS.supports('color', s);
+  else if (ok) ok = /^(#[0-9a-f]{3,8}|[a-z]+|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^)]*\))$/i.test(s);
+  if (!ok) throw new Error('color must be a CSS colour (e.g. "#64B5F6")');
+  return s;
+}
 // A revealed password is masked again after 30 s.
 export var WIFI_PWD_REVEAL_MS = 30000;

@@ -18,6 +18,8 @@ export default {
   ed_title_helper: 'Atstājiet tukšu, lai izmantotu noklusējuma virsrakstu',
   ed_password_helper: 'Nav nepieciešama, ja drošība ir “Nav”',
   ed_qr_size_helper: 'Ieskaitot klusuma zonu — pēc noklusējuma 176 px',
+  ed_color: 'Akcenta krāsa',
+  ed_color_helper: 'CSS krāsa (piem., #64B5F6). Saglabājiet to gaišu, lai QR kodu varētu noskenēt',
   ed_language_helper: 'Atstājiet tukšu, lai izmantotu Home Assistant valodu',
   ed_logo: 'Rādīt Wi-Fi logotipu',
   ed_show_title: 'Rādīt virsrakstu',

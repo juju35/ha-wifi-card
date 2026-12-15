@@ -18,6 +18,8 @@ export default {
   ed_title_helper: 'Lascia vuoto per il titolo predefinito',
   ed_password_helper: 'Non necessaria se la sicurezza è «Nessuna»',
   ed_qr_size_helper: 'Zona di rispetto inclusa: 176 px per impostazione predefinita',
+  ed_color: 'Colore d’accento',
+  ed_color_helper: 'Colore CSS (es. #64B5F6). Tienilo chiaro per far scansionare il codice QR',
   ed_language_helper: 'Lascia vuoto per usare la lingua di Home Assistant',
   ed_logo: 'Mostra il logo Wi-Fi',
   ed_show_title: 'Mostra il titolo',

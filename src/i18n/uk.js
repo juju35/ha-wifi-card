@@ -18,6 +18,8 @@ export default {
   ed_title_helper: 'Залиште порожнім для заголовка за замовчуванням',
   ed_password_helper: 'Не потрібен, якщо захист — «Немає»',
   ed_qr_size_helper: 'З урахуванням вільної зони — типово 176 px',
+  ed_color: 'Акцентний колір',
+  ed_color_helper: 'Колір CSS (напр. #64B5F6). Залиште його світлим, щоб QR-код сканувався',
   ed_language_helper: 'Залиште порожнім, щоб використовувати мову Home Assistant',
   ed_logo: 'Показувати логотип Wi-Fi',
   ed_show_title: 'Показувати заголовок',

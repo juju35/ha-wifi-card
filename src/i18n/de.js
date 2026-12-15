@@ -18,6 +18,8 @@ export default {
   ed_title_helper: 'Leer lassen für den Standardtitel',
   ed_password_helper: 'Nicht nötig, wenn die Sicherheit „Keine“ ist',
   ed_qr_size_helper: 'Ruhezone inklusive – standardmäßig 176 px',
+  ed_color: 'Akzentfarbe',
+  ed_color_helper: 'CSS-Farbe (z. B. #64B5F6). Hell halten, damit der QR-Code scannt',
   ed_language_helper: 'Leer lassen, um der Sprache von Home Assistant zu folgen',
   ed_logo: 'WLAN-Logo anzeigen',
   ed_show_title: 'Titel anzeigen',

@@ -18,6 +18,8 @@ export default {
   ed_title_helper: 'Leave empty for the default title',
   ed_password_helper: 'Not needed when security is "None"',
   ed_qr_size_helper: 'Quiet zone included — defaults to 176 px',
+  ed_color: 'Accent colour',
+  ed_color_helper: 'CSS colour (e.g. #64B5F6). Keep it light so the QR code scans',
   ed_language_helper: 'Leave empty to follow the Home Assistant language',
   ed_logo: 'Show the WiFi logo',
   ed_show_title: 'Show title',

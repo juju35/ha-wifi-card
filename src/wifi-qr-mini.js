@@ -184,14 +184,14 @@ export class WifiQrMiniCard extends WifiQrCard {
     const wasOpen = !!this.shadowRoot.getElementById?.('zoom')?.open;
     wifiQrMorph(this.shadowRoot, `
       <style>
-        :host { height: 100%; }
+        :host { height: 100%; ${this._accentStyle()} }
         ${WIFI_MINI_STYLE}
         ha-card.mini { height: 100%; box-sizing: border-box; padding: 12px; display: flex; flex-direction: column; justify-content: center;
                        container-type: inline-size; }
         .row { display: flex; align-items: center; gap: 10px; min-width: 0; }
         /* The full card's 40 px header badge, not reduced in the compact view. */
         .badge { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none;
-                 --c: ${WIFI_BLUE}; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+                 --c: var(--wq-accent, ${WIFI_BLUE}); background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
         .st-warn .badge { --c: var(--warning-color, #ffa600); }
         .st-err .badge { --c: var(--error-color, #db4437); }
         .badge ha-icon { color: inherit; --mdc-icon-size: 24px; }
@@ -200,11 +200,11 @@ export class WifiQrMiniCard extends WifiQrCard {
         .name { font-size: 16px; font-weight: 500; line-height: 1.25; color: var(--primary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .sub { font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         /* The big QR code's colours and rounded tile, at thumbnail size. */
-        .thumb { flex: none; width: 64px; height: 64px; background: ${WIFI_BLUE}; border-radius: 8px; overflow: hidden; line-height: 0; cursor: zoom-in; }
+        .thumb { flex: none; width: 64px; height: 64px; background: var(--wq-accent, ${WIFI_BLUE}); border-radius: 8px; overflow: hidden; line-height: 0; cursor: zoom-in; }
         .thumb svg { width: 100%; height: 100%; display: block; }
         .thumb:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 2px; }
         /* The full screen QR, as on the full card. */
-        dialog { border: none; padding: 0; margin: auto; background: ${WIFI_BLUE}; border-radius: 12px; line-height: 0; overflow: hidden; cursor: zoom-out; }
+        dialog { border: none; padding: 0; margin: auto; background: var(--wq-accent, ${WIFI_BLUE}); border-radius: 12px; line-height: 0; overflow: hidden; cursor: zoom-out; }
         /* showModal() focuses the dialog itself: no focus ring around the full screen QR (Escape still closes it) */
         dialog:focus, dialog:focus-visible { outline: none; }
         dialog::backdrop { background: rgba(0,0,0,0.85); }

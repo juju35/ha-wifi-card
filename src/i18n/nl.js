@@ -18,6 +18,8 @@ export default {
   ed_title_helper: 'Leeg laten voor de standaardtitel',
   ed_password_helper: 'Niet nodig als de beveiliging "Geen" is',
   ed_qr_size_helper: 'Inclusief witrand — standaard 176 px',
+  ed_color: 'Accentkleur',
+  ed_color_helper: 'CSS-kleur (bijv. #64B5F6). Houd hem licht zodat de QR-code scanbaar blijft',
   ed_language_helper: 'Leeg laten om de taal van Home Assistant te volgen',
   ed_logo: 'Wifilogo tonen',
   ed_show_title: 'Titel tonen',

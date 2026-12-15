@@ -18,6 +18,8 @@ export default {
   ed_title_helper: 'Lad feltet stå tomt for at bruge standardtitlen',
   ed_password_helper: 'Ikke nødvendig, når sikkerheden er »Ingen«',
   ed_qr_size_helper: 'Inklusive frizone – 176 px som standard',
+  ed_color: 'Accentfarve',
+  ed_color_helper: 'CSS-farve (f.eks. #64B5F6). Hold den lys, så QR-koden kan scannes',
   ed_language_helper: 'Lad feltet stå tomt for at følge sproget i Home Assistant',
   ed_logo: 'Vis wifi-logoet',
   ed_show_title: 'Vis titel',

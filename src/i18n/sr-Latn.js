@@ -18,6 +18,8 @@ export default {
   ed_title_helper: 'Ostavi prazno za podrazumevani naslov',
   ed_password_helper: 'Nije potrebno kada je bezbednost podešena na „Nema“',
   ed_qr_size_helper: 'Uključuje i prazan prostor oko koda — podrazumevano je 176 px',
+  ed_color: 'Akcentna boja',
+  ed_color_helper: 'CSS boja (npr. #64B5F6). Neka bude svetla da bi QR kod mogao da se skenira',
   ed_language_helper: 'Ostavi prazno da prati jezik Home Assistant-a',
   ed_logo: 'Prikaži WiFi logo',
   ed_show_title: 'Prikaži naslov',

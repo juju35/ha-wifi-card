@@ -5,11 +5,38 @@
 // alone). When the label is still cut there, or the text block leaves the banner or runs over its ground strip, the
 // pill keeps its dot alone, on the title row (its label stays in title and aria-label). A header of 200 px or less
 // shows the dot alone anyway (CSS), beside the title.
-import { WIFI_BLUE, WIFI_PWD_REVEAL_MS } from "./card-picker.js";
+import { WIFI_BLUE, WIFI_PWD_REVEAL_MS, wifiQrColor } from "./card-picker.js";
 import { WIFI_LOGO } from "./wifi-icon.js";
 import { WIFI_BANNER_STYLE, WIFI_BRAND_STYLE, WIFI_PILL_STYLE, WIFI_STATUS_CLASS, wifiQrIsNight, wifiQrSceneSvg } from "./illustrated-header.js";
 import { QRCodeModel, QRErrorCorrectLevel } from "./qr-code-engine.js";
 import { SECURITY_KEYS, wifiQrEntityValue, wifiQrEsc, wifiQrLang, wifiQrMinVersion, wifiQrSecurity, wifiQrString, wifiQrT } from "./i18n-helpers.js";
+
+// Only the QR background needs strong contrast with the black modules. Resolve CSS
+// colours once per SVG cache miss and freeze them to opaque sRGB, independent of theme.
+function wifiQrBackground(color) {
+  if (color === WIFI_BLUE) return color;
+  const hex = /^#([0-9a-f]{6})$/i.exec(color);
+  let rgb;
+  if (hex) {
+    rgb = hex[1].match(/../g).map((part) => parseInt(part, 16));
+  } else {
+    const ctx = document.createElement('canvas').getContext?.('2d');
+    if (!ctx) return '#fff';
+    // Unresolved CSS variables leave the canvas fill at its initial black.
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b, alpha] = ctx.getImageData(0, 0, 1, 1).data;
+    if (alpha !== 255) return '#fff';
+    rgb = [r, g, b];
+  }
+  const [r, g, b] = rgb.map((byte) => {
+    const v = byte / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  if ((luminance + 0.05) / 0.05 < 4.5) return '#fff';
+  return hex ? color : `rgb(${rgb.join(', ')})`;
+}
 
 // A text's whole width (px, fractional), cut or not: its text measured by a range, which neither the ellipsis nor the
 // box clips — scrollWidth and clientWidth are whole pixels, so a text cut by less than one went unseen.
@@ -120,6 +147,7 @@ export class WifiQrCard extends HTMLElement {
     if ((config.ssid == null || config.ssid === '') && !config.ssid_entity) throw new Error('ssid or ssid_entity is required');
     // Validated before the config is kept: an invalid value must not reach set hass later.
     var security = wifiQrSecurity(config.security);
+    wifiQrColor(config.color);
     if (config.illustration_theme != null && !['auto', 'day', 'night'].includes(config.illustration_theme)) {
       throw new Error('illustration_theme must be auto, day or night');
     }
@@ -159,6 +187,18 @@ export class WifiQrCard extends HTMLElement {
   _status() {
     var sec = this._config?.security;
     return sec === 'nopass' || sec === 'WEP' ? 'warn' : 'ok';
+  }
+
+  // The configured accent colour, or null (the built-in WIFI_BLUE, kept for the QR code and the header).
+  _accent() {
+    return this._config?.color || null;
+  }
+
+  // Declared on the host only when the config sets a colour: without one, the stylesheet keeps its own defaults
+  // (the fixed light blue behind the QR code, the banner's day and night status blues) untouched.
+  _accentStyle() {
+    var color = this._accent();
+    return color ? `--wq-accent: ${color}; --wq-accent-night: color-mix(in srgb, ${color} 60%, #fff);` : '';
   }
 
   // The pill's label: Unavailable (error), Open (no password), Weak (WEP), else Secured.
@@ -250,6 +290,7 @@ export class WifiQrCard extends HTMLElement {
       hidden: config.hidden === true,
       title: config.title || this._t('default_title'),
       qr_size: Number(config.qr_size) > 0 ? Number(config.qr_size) : null,
+      color: wifiQrColor(config.color),
       logo: config.logo !== false,
     };
     // show_title / show_subtitle: the header's title / subtitle, hidden by the stylesheet
@@ -266,7 +307,7 @@ export class WifiQrCard extends HTMLElement {
     this._render(strict);
   }
 
-  _buildQrSvg(text, size) {
+  _buildQrSvg(text, size, color = WIFI_BLUE) {
     // UTF-8 byte length, exactly as QR8bitByte counts it.
     const bytes = unescape(encodeURIComponent(text)).length;
     let qr = null;
@@ -291,18 +332,19 @@ export class WifiQrCard extends HTMLElement {
         if (qr.isDark(r, c)) d += `M${c + quiet} ${r + quiet}h1v1h-1z`;
       }
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges" role="img"><rect width="${dim}" height="${dim}" fill="${WIFI_BLUE}"/><path fill="#000" d="${d}"/></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges" role="img"><rect width="${dim}" height="${dim}" fill="${color}"/><path fill="#000" d="${d}"/></svg>`;
   }
 
-  // The QR code (8 mask trials) is only rebuilt when its payload or size changes, not on a re-render (language,
-  // revealed password, mini card toggle): one SVG kept per size, the full card's and the mini thumbnail's.
-  // Its accessible name is added afterwards, in the card's language.
+  // The QR code (8 mask trials) is only rebuilt when its payload, size or background colour changes, not on a
+  // re-render (language, revealed password, mini card toggle): one SVG kept per combination, the full card's and
+  // the mini thumbnail's. Its accessible name is added afterwards, in the card's language.
   _qrSvg(text, size) {
-    const key = `${size}|${text}`;
+    const color = this._accent() || WIFI_BLUE;
+    const key = `${size}|${text}|${color}`;
     this._qrCache ||= new Map();
     let svg = this._qrCache.get(key);
     if (svg === undefined) {
-      svg = this._buildQrSvg(text, size);
+      svg = this._buildQrSvg(text, size, wifiQrBackground(color));
       if (this._qrCache.size >= 4) this._qrCache.delete(this._qrCache.keys().next().value);
       this._qrCache.set(key, svg);
     }
@@ -433,14 +475,14 @@ export class WifiQrCard extends HTMLElement {
     const ill = this._configRaw?.illustration !== false;
     wifiQrMorph(this.shadowRoot, `
       <style>
-        :host { display: block; height: 100%; }
+        :host { display: block; height: 100%; ${this._accentStyle()} }
         ha-card { height: 100%; box-sizing: border-box; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; }
         /* Container on the header (an inner element as wide as the card), not on the host: an inline-size
            container has no intrinsic width and would collapse the card in an auto-width parent. */
         .header { align-self: flex-start; width: 100%; margin-bottom: -2px; container-type: inline-size; }
         .hrow { display: flex; align-items: center; gap: 10px; }
         .badge { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none;
-                 --c: ${WIFI_BLUE}; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+                 --c: var(--wq-accent, ${WIFI_BLUE}); background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
         .st-warn .badge { --c: var(--warning-color, #ffa600); }
         .st-err .badge { --c: var(--error-color, #db4437); }
         .badge ha-icon { color: inherit; --mdc-icon-size: 24px; }
@@ -462,9 +504,9 @@ export class WifiQrCard extends HTMLElement {
         /* The banner spans the card edge to edge, over the card padding. */
         ha-card { overflow: hidden; }
         .banner { align-self: stretch; margin: -12px -12px 0; }` : '')}
-        .qr-wrap { background: ${WIFI_BLUE}; border-radius: 10px; overflow: hidden; line-height: 0; max-width: 100%; cursor: zoom-in; }
+        .qr-wrap { background: var(--wq-accent, ${WIFI_BLUE}); border-radius: 10px; overflow: hidden; line-height: 0; max-width: 100%; cursor: zoom-in; }
         .qr-wrap svg { max-width: 100%; height: auto; width: ${c.qr_size ? `${c.qr_size}px` : '176px'}; }
-        dialog { border: none; padding: 0; margin: auto; background: ${WIFI_BLUE}; border-radius: 12px; line-height: 0; overflow: hidden; cursor: zoom-out; }
+        dialog { border: none; padding: 0; margin: auto; background: var(--wq-accent, ${WIFI_BLUE}); border-radius: 12px; line-height: 0; overflow: hidden; cursor: zoom-out; }
         /* showModal() focuses the dialog itself: no focus ring around the full screen QR (Escape still closes it) */
         dialog:focus, dialog:focus-visible { outline: none; }
         dialog::backdrop { background: rgba(0,0,0,0.85); }

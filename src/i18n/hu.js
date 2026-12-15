@@ -18,6 +18,8 @@ export default {
   ed_title_helper: 'Hagyd üresen az alapértelmezett címhez',
   ed_password_helper: 'Nem szükséges, ha a biztonság „Nincs”',
   ed_qr_size_helper: 'Csendes zónával együtt – alapértelmezés: 176 px',
+  ed_color: 'Kiemelőszín',
+  ed_color_helper: 'CSS-szín (pl. #64B5F6). Tartsa világosan, hogy a QR-kód beolvasható legyen',
   ed_language_helper: 'Hagyd üresen, hogy a Home Assistant nyelvét kövesse',
   ed_logo: 'Wi-Fi-logó megjelenítése',
   ed_show_title: 'Cím megjelenítése',

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.19.0 - 2026-12-15
+
+### Features
+- `color` option (both cards, visual editor included): accent colour for the QR code background, the header badge and the status pill (and the banner's secured-network waves), as a CSS colour (e.g. `#2ecc71`). Keep it light so the QR code scans; defaults to `#64B5F6`.
+
 ## 1.18.2 - 2026-12-10
 
 ### Fixes
