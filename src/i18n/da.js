@@ -24,6 +24,7 @@ export default {
   ed_logo: 'Vis wifi-logoet',
   ed_show_title: 'Vis titel',
   ed_show_subtitle: 'Vis undertitel',
+  ed_qr_only: 'Kun QR-kode',
   ed_show_credentials: 'Vis netværksnavn og adgangskode',
   ed_show_credentials_helper: 'Fra: kun QR-koden, uden adgangskoden og dens knapper (væg- eller delte skærme)',
   ed_show_hint: 'Vis tippet "Scan QR-koden"',

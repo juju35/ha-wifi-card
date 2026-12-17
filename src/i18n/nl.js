@@ -24,6 +24,7 @@ export default {
   ed_logo: 'Wifilogo tonen',
   ed_show_title: 'Titel tonen',
   ed_show_subtitle: 'Ondertitel tonen',
+  ed_qr_only: 'Alleen QR-code',
   ed_show_credentials: 'Netwerknaam en wachtwoord tonen',
   ed_show_credentials_helper: 'Uit: alleen de QR-code, zonder wachtwoord of de knoppen ervan (wand- of gedeelde schermen)',
   ed_show_hint: 'Hint "Scan de QR-code" tonen',

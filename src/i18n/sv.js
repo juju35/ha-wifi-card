@@ -24,6 +24,7 @@ export default {
   ed_logo: 'Visa wifi-logotypen',
   ed_show_title: 'Visa rubrik',
   ed_show_subtitle: 'Visa underrubrik',
+  ed_qr_only: 'Endast QR-kod',
   ed_show_credentials: 'Visa nätverksnamn och lösenord',
   ed_show_credentials_helper: 'Av: bara QR-koden, utan lösenordet och dess knappar (vägg- eller delade skärmar)',
   ed_show_hint: 'Visa tipset "Skanna QR-koden"',

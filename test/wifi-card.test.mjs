@@ -1539,3 +1539,10 @@ test("CSS colours are sampled once per cached QR and translucent samples fall ba
   card._config.color = "rgba(255,255,255,0.5)";
   assert.ok(card._qrSvg("hello", 176).includes('fill="#fff"'));
 });
+
+test("qr_only renders just the configured QR code", () => {
+  const config = { qr_size: 220, color: "#abcdef" };
+  const html = renderWith({ ...config, qr_only: true }).replace(/<style>[\s\S]*?<\/style>/, "").trim();
+  assert.match(html, /^<svg [^>]*width="220"/);
+  assert.equal(html, renderWith(config).match(/<dialog[^>]*>(<svg .*?<\/svg>)/s)[1]);
+});

@@ -24,6 +24,7 @@ export default {
   ed_logo: 'Rādīt Wi-Fi logotipu',
   ed_show_title: 'Rādīt virsrakstu',
   ed_show_subtitle: 'Rādīt apakšvirsrakstu',
+  ed_qr_only: 'Tikai QR kods',
   ed_show_credentials: 'Rādīt tīklu un paroli',
   ed_show_credentials_helper: 'Izslēgts: tikai QR kods, bez paroles un tās pogām (sienas vai koplietojami ekrāni)',
   ed_show_hint: 'Rādīt norādi “Skenējiet QR kodu”',

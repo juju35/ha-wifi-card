@@ -24,6 +24,7 @@ export default {
   ed_logo: 'Afișează sigla Wi-Fi',
   ed_show_title: 'Afișează titlul',
   ed_show_subtitle: 'Afișează subtitlul',
+  ed_qr_only: 'Doar codul QR',
   ed_show_credentials: 'Afișează rețeaua și parola',
   ed_show_credentials_helper: 'Dezactivat: doar codul QR, fără parolă și butoanele ei (ecrane de perete sau partajate)',
   ed_show_hint: 'Afișează indicația „Scanați codul QR”',

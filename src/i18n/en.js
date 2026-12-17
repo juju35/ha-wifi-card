@@ -24,6 +24,7 @@ export default {
   ed_logo: 'Show the WiFi logo',
   ed_show_title: 'Show title',
   ed_show_subtitle: 'Show subtitle',
+  ed_qr_only: 'QR code only',
   ed_show_credentials: 'Show network name and password',
   ed_show_credentials_helper: 'Off: the QR code alone, without the password or its buttons (wall or shared screens)',
   ed_show_hint: 'Show the "Scan the QR code" hint',

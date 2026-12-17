@@ -24,6 +24,7 @@ export default {
   ed_logo: 'Показывать логотип Wi-Fi',
   ed_show_title: 'Показывать заголовок',
   ed_show_subtitle: 'Показывать подзаголовок',
+  ed_qr_only: 'Только QR-код',
   ed_show_credentials: 'Показывать сеть и пароль',
   ed_show_credentials_helper: 'Выкл.: только QR-код, без пароля и его кнопок (настенные или общие экраны)',
   ed_show_hint: 'Показывать подсказку «Отсканируйте QR-код»',

@@ -24,6 +24,7 @@ export default {
   ed_logo: 'Wi-Fi-logó megjelenítése',
   ed_show_title: 'Cím megjelenítése',
   ed_show_subtitle: 'Alcím megjelenítése',
+  ed_qr_only: 'Csak QR-kód',
   ed_show_credentials: 'Hálózatnév és jelszó megjelenítése',
   ed_show_credentials_helper: 'Ki: csak a QR-kód, a jelszó és gombjai nélkül (fali vagy közös kijelzők)',
   ed_show_hint: 'A „Olvasd be a QR-kódot” tipp megjelenítése',
