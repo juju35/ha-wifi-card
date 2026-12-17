@@ -453,7 +453,7 @@ export class WifiQrCard extends HTMLElement {
     this._pwdSync = null;
     const c = this._config;
     const isOpen = c.security === 'nopass';
-    // show_credentials: false keeps the QR code alone (wall / shared screens): no network, password,
+    // show_credentials: false hides the credential rows (wall / shared screens): no network, password,
     // eye or copy button in the DOM. show_hint: false drops the "Scan the QR code" line.
     const showCreds = this._configRaw?.show_credentials !== false;
     const showHint = this._configRaw?.show_hint !== false;
@@ -465,6 +465,16 @@ export class WifiQrCard extends HTMLElement {
     } catch (err) {
       if (strict) throw err;
       this._errorView(err.message);
+      return;
+    }
+
+    if (this._configRaw?.qr_only === true) {
+      wifiQrMorph(this.shadowRoot, `
+        <style>
+          :host { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-width: 0; }
+          svg { display: block; max-width: 100%; height: auto; border-radius: 10px; }
+        </style>
+        ${svg}`);
       return;
     }
 

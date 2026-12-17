@@ -24,6 +24,7 @@ export default {
   ed_logo: 'Прикажи WiFi лого',
   ed_show_title: 'Прикажи наслов',
   ed_show_subtitle: 'Прикажи поднаслов',
+  ed_qr_only: 'Само QR код',
   ed_show_credentials: 'Прикажи мрежу и лозинку',
   ed_show_credentials_helper: 'Искључено: само QR код, без лозинке и њених дугмади (зидни или дељени екрани)',
   ed_show_hint: 'Прикажи упутство „Скенирајте QR код”',

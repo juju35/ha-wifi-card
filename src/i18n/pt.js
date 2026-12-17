@@ -24,6 +24,7 @@ export default {
   ed_logo: 'Mostrar o logótipo Wi-Fi',
   ed_show_title: 'Mostrar o título',
   ed_show_subtitle: 'Mostrar o subtítulo',
+  ed_qr_only: 'Apenas código QR',
   ed_show_credentials: 'Mostrar a rede e a palavra-passe',
   ed_show_credentials_helper: 'Desligado: apenas o código QR, sem a palavra-passe nem os seus botões (ecrãs de parede ou partilhados)',
   ed_show_hint: 'Mostrar a indicação «Leia o código QR»',

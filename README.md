@@ -138,11 +138,12 @@ zoom: true
 | `title` | ❌ | Auto (i18n) | Card title |
 | `show_title` | ❌ | `true` | Show the title in the header (e.g. `false` under a section heading of your own) |
 | `show_subtitle` | ❌ | `true` | Show the subtitle under the title |
-| `show_credentials` | ❌ | `true` | Both cards: show the network name and the password (with its eye and copy buttons) under the QR code; `false` keeps the QR code alone, e.g. on a wall or shared screen, and also drops the mini card's copy button |
+| `show_credentials` | ❌ | `true` | Both cards: show the network name and the password (with its eye and copy buttons) under the QR code; `false` hides these rows, and also drops the mini card's copy button |
 | `show_hint` | ❌ | `true` | Both cards: show the "Scan the QR code to connect automatically" line under the QR code |
 | `logo` | ❌ | `true` | Show the WiFi logo as a small badge on the header's QR code icon |
 | `illustration` | ❌ | `true` | Both cards: the animated illustrated header (`false` keeps the classic header) |
 | `illustration_theme` | ❌ | `auto` | Both cards: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
+| `qr_only` | ❌ | `false` | Full card only. Set to `true` to display just the QR code, without a header, credentials, hints or controls. Keeps `qr_size` and `color`. |
 | `qr_size` | ❌ | `176` | QR code size in pixels (quiet zone included) |
 | `color` | ❌ | `#64B5F6` | Both cards: accent colour (the QR code background, header badge and status pill), as a CSS colour (e.g. `#2ecc71`). The QR background falls back to white for translucent or unresolved colours and for contrast below 4.5:1 against black. The header keeps the selected accent. |
 | `zoom` | ❌ | `true` | Mini card only: show the detail button that switches to the full card and back |

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.20.0 - 2026-12-17
+
+### Features
+- Enable `qr_only` on the full Wi-Fi card to display just the QR code at the configured size and colour (#79).
+
 ## 1.19.0 - 2026-12-15
 
 ### Features

@@ -24,6 +24,7 @@ export default {
   ed_logo: 'Zobrazit logo Wi-Fi',
   ed_show_title: 'Zobrazit název',
   ed_show_subtitle: 'Zobrazit podnázev',
+  ed_qr_only: 'Pouze QR kód',
   ed_show_credentials: 'Zobrazit síť a heslo',
   ed_show_credentials_helper: 'Vypnuto: pouze QR kód, bez hesla a jeho tlačítek (nástěnné nebo sdílené obrazovky)',
   ed_show_hint: 'Zobrazit pokyn „Naskenujte QR kód“',
