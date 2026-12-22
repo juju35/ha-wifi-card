@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.21.0 - 2026-12-22
+
+### Features
+- The illustrated header moves from a bare wall to a guests' corner: a table with a laptop, a QR code on its easel and a hot cup under two lamps, the router on its shelf. The router keeps its waves and lights in the status colour; the code on the easel follows it (blue or your `color`, amber for an open network) and is empty in error.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.20.0 - 2026-12-17
 
 ### Features
