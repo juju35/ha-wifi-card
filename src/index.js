@@ -2,6 +2,7 @@
 // single classic script the card ships as.
 import "./card-picker.js";
 import "./wifi-icon.js";
+import "./scene.js";
 import "./illustrated-header.js";
 import "./qr-code-engine.js";
 import "./i18n/wifiqri18n.js";

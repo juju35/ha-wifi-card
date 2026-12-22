@@ -4,7 +4,8 @@
 // an `auto` grid column) it would shrink to its padding. The empty, zero-height grid before it gives the host up to
 // 240 px there, and no minimum.
 import { WIFI_BLUE } from "./card-picker.js";
-import { WIFI_BANNER_STYLE, WIFI_BRAND_STYLE, WIFI_PILL_STYLE, WIFI_STATUS_CLASS, wifiQrSceneSvg } from "./illustrated-header.js";
+import { WIFI_BANNER_STYLE, WIFI_BRAND_STYLE, WIFI_PILL_STYLE, WIFI_STATUS_CLASS } from "./illustrated-header.js";
+import { wifiQrSceneSvg } from "./scene.js";
 import { wifiQrEsc, wifiQrString } from "./i18n-helpers.js";
 import { WifiQrCard, wifiQrMorph } from "./wifi-qr-card.js";
 

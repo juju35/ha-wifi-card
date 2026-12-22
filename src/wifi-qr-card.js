@@ -7,7 +7,8 @@
 // shows the dot alone anyway (CSS), beside the title.
 import { WIFI_BLUE, WIFI_PWD_REVEAL_MS, wifiQrColor } from "./card-picker.js";
 import { WIFI_LOGO } from "./wifi-icon.js";
-import { WIFI_BANNER_STYLE, WIFI_BRAND_STYLE, WIFI_PILL_STYLE, WIFI_STATUS_CLASS, wifiQrIsNight, wifiQrSceneSvg } from "./illustrated-header.js";
+import { WIFI_BANNER_STYLE, WIFI_BRAND_STYLE, WIFI_PILL_STYLE, WIFI_STATUS_CLASS, wifiQrIsNight } from "./illustrated-header.js";
+import { fitScene, wifiQrSceneSvg } from "./scene.js";
 import { QRCodeModel, QRErrorCorrectLevel } from "./qr-code-engine.js";
 import { SECURITY_KEYS, wifiQrEntityValue, wifiQrEsc, wifiQrLang, wifiQrMinVersion, wifiQrSecurity, wifiQrString, wifiQrT } from "./i18n-helpers.js";
 
@@ -51,6 +52,9 @@ export function wifiTextWidth(el) {
   }
   return Math.max(w, el.scrollWidth > el.clientWidth ? el.scrollWidth : el.getBoundingClientRect().width);
 }
+
+// Each card's own number, for the ids of its picture
+let wifiQrSceneCount = 0;
 
 export function wifiPlacePill(head, row, ground) {
   if (!head) return;
@@ -233,7 +237,7 @@ export class WifiQrCard extends HTMLElement {
           ${this._zoomButton()}
         </div></div>`;
     }
-    return `<div class="banner ${st}${this._isNight() ? ' night' : ''}">${wifiQrSceneSvg(status)}<div class="ground"></div>
+    return `<div class="banner ${st}${this._isNight() ? ' night' : ''}">${wifiQrSceneSvg(status, false, this._isNight(), this._sceneId ??= ++wifiQrSceneCount)}<div class="ground"></div>
         <div class="htext"><div class="badge">${this._iconHtml()}</div>
           ${texts}
         </div>${this._zoomButton()}</div>`;
@@ -446,6 +450,7 @@ export class WifiQrCard extends HTMLElement {
     if (!row) return;
     var banner = row.closest('.banner');
     wifiPlacePill(banner || row.closest('.header') || row.closest('.row'), row, banner?.querySelector('.ground'));
+    if (!banner?.querySelector('.scene.mini')) fitScene(this.shadowRoot, '.titles :is(.name, .sub, .chip)', 0.4);
   }
 
   _render(strict) {

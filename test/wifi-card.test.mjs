@@ -1241,7 +1241,7 @@ test("editor: both cards expose the color field", () => {
 
 test("banner: 90 px, parquet strip, router scene, QR code icon with the WiFi logo badge", () => {
   const html = renderWith({ title: "Guests" });
-  assert.match(html, /<div class="banner st-ok"><svg class="scene" viewBox="0 0 200 80"/);
+  assert.match(html, /<div class="banner st-ok"><svg class="scene" viewBox="200 0 230 80"/);
   assert.match(html, /<div class="ground"><\/div>/);
   assert.deepEqual(px(cssRule(html, ".banner"), "height"), [90]);
   assert.deepEqual(px(cssRule(html, ".banner .ground"), "height"), [10]);
