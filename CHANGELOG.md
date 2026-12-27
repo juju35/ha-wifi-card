@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.21.1 - 2026-12-27
+
+### Fixes
+- With the classic header (`illustration: false`), a page scrolled to its end no longer moves up when the card places its status pill again (a new drawing or a new width).
+
 ## 1.21.0 - 2026-12-22
 
 ### Features
