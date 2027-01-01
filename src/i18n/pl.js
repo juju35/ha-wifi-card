@@ -51,6 +51,7 @@ export default {
   copy_password: 'Kopiuj hasło',
   copied: 'Hasło skopiowane',
   copy_failed: 'Nie udało się skopiować hasła',
+  ed_animations: 'Animacje',
   ed_illustration: 'Animowana ilustracja',
   ed_illustration_theme: 'Motyw ilustracji',
   theme_auto: 'Automatycznie (według motywu)',

@@ -51,6 +51,7 @@ export default {
   copy_password: 'Kopiér adgangskode',
   copied: 'Adgangskode kopieret',
   copy_failed: 'Adgangskoden kunne ikke kopieres',
+  ed_animations: 'Animationer',
   ed_illustration: 'Animeret illustration',
   ed_illustration_theme: 'Illustrationens tema',
   theme_auto: 'Automatisk (følger temaet)',
