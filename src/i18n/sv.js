@@ -51,6 +51,7 @@ export default {
   copy_password: 'Kopiera lösenord',
   copied: 'Lösenordet har kopierats',
   copy_failed: 'Det gick inte att kopiera lösenordet',
+  ed_animations: 'Animationer',
   ed_illustration: 'Animerad illustration',
   ed_illustration_theme: 'Illustrationens tema',
   theme_auto: 'Automatiskt (följer temat)',

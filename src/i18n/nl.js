@@ -51,6 +51,7 @@ export default {
   copy_password: 'Wachtwoord kopiëren',
   copied: 'Wachtwoord gekopieerd',
   copy_failed: 'Kan het wachtwoord niet kopiëren',
+  ed_animations: 'Animaties',
   ed_illustration: 'Geanimeerde illustratie',
   ed_illustration_theme: 'Thema van de illustratie',
   theme_auto: 'Automatisch (volgt het thema)',

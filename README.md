@@ -145,6 +145,7 @@ zoom: true
 | `show_hint` | ❌ | `true` | Both cards: show the "Scan the QR code to connect automatically" line under the QR code |
 | `logo` | ❌ | `true` | Show the WiFi logo as a small badge on the header's QR code icon |
 | `illustration` | ❌ | `true` | Both cards: the animated illustrated header (`false` keeps the classic header) |
+| `animations` | ❌ | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | ❌ | `auto` | Both cards: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `qr_only` | ❌ | `false` | Full card only. Set to `true` to display just the QR code, without a header, credentials, hints or controls. Keeps `qr_size` and `color`. |
 | `qr_size` | ❌ | `176` | QR code size in pixels (quiet zone included) |

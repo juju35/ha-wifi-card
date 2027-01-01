@@ -51,6 +51,7 @@ export default {
   copy_password: 'Копировать пароль',
   copied: 'Пароль скопирован',
   copy_failed: 'Не удалось скопировать пароль',
+  ed_animations: 'Анимации',
   ed_illustration: 'Анимированная иллюстрация',
   ed_illustration_theme: 'Тема иллюстрации',
   theme_auto: 'Автоматически (по теме)',

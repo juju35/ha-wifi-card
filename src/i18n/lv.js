@@ -51,6 +51,7 @@ export default {
   copy_password: 'Kopēt paroli',
   copied: 'Parole nokopēta',
   copy_failed: 'Neizdevās nokopēt paroli',
+  ed_animations: 'Animācijas',
   ed_illustration: 'Animēta ilustrācija',
   ed_illustration_theme: 'Ilustrācijas motīvs',
   theme_auto: 'Automātiski (seko tēmai)',

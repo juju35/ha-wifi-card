@@ -51,6 +51,7 @@ export default {
   copy_password: 'Jelszó másolása',
   copied: 'Jelszó másolva',
   copy_failed: 'Nem sikerült másolni a jelszót',
+  ed_animations: 'Animációk',
   ed_illustration: 'Animált illusztráció',
   ed_illustration_theme: 'Az illusztráció témája',
   theme_auto: 'Automatikus (a témát követi)',

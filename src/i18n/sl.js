@@ -51,6 +51,7 @@ export default {
   copy_password: 'Kopiraj geslo',
   copied: 'Geslo kopirano',
   copy_failed: 'Gesla ni bilo mogoče kopirati',
+  ed_animations: 'Animacije',
   ed_illustration: 'Animirana ilustracija',
   ed_illustration_theme: 'Tema ilustracije',
   theme_auto: 'Samodejno (sledi temi)',

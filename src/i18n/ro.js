@@ -51,6 +51,7 @@ export default {
   copy_password: 'Copiază parola',
   copied: 'Parola a fost copiată',
   copy_failed: 'Parola nu a putut fi copiată',
+  ed_animations: 'Animații',
   ed_illustration: 'Ilustrație animată',
   ed_illustration_theme: 'Tema ilustrației',
   theme_auto: 'Automat (urmează tema)',

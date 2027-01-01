@@ -51,6 +51,7 @@ export default {
   copy_password: 'Copiar palavra-passe',
   copied: 'Palavra-passe copiada',
   copy_failed: 'Não foi possível copiar a palavra-passe',
+  ed_animations: 'Animações',
   ed_illustration: 'Ilustração animada',
   ed_illustration_theme: 'Tema da ilustração',
   theme_auto: 'Automático (segue o tema)',

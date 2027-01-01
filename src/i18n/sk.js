@@ -51,6 +51,7 @@ export default {
   copy_password: 'Kopírovať heslo',
   copied: 'Heslo skopírované',
   copy_failed: 'Heslo sa nepodarilo skopírovať',
+  ed_animations: 'Animácie',
   ed_illustration: 'Animovaná ilustrácia',
   ed_illustration_theme: 'Téma ilustrácie',
   theme_auto: 'Automaticky (podľa témy)',

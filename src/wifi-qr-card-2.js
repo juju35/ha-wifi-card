@@ -4,7 +4,7 @@ import { wifiQrEditorSecurity, wifiQrLang, wifiQrT } from "./i18n-helpers.js";
 import { WifiQrCard } from "./wifi-qr-card.js";
 import { WifiQrMiniCard } from "./wifi-qr-mini.js";
 
-export var WIFI_QR_EDITOR_DEFAULTS = { qr_only: false, show_title: true, show_subtitle: true, show_credentials: true, show_hint: true, security: 'WPA', qr_size: 176, logo: true, hidden: false, illustration: true, illustration_theme: 'auto' };
+export var WIFI_QR_EDITOR_DEFAULTS = { qr_only: false, show_title: true, show_subtitle: true, show_credentials: true, show_hint: true, security: 'WPA', qr_size: 176, logo: true, hidden: false, illustration: true, animations: true, illustration_theme: 'auto' };
 // Entities whose state can give the SSID or the password: helpers and router integrations.
 export var WIFI_QR_ENTITY_SELECTOR = { entity: { filter: [{ domain: ['input_text', 'text', 'sensor'] }] } };
 
@@ -52,6 +52,7 @@ export class WifiQrCardEditor extends HTMLElement {
       { name: 'logo', selector: { boolean: {} } },
       // Both cards: the illustrated banner and its day / night picture.
       { name: 'illustration', selector: { boolean: {} } },
+      { name: 'animations', selector: { boolean: {} } },
       {
         name: 'illustration_theme',
         selector: { select: { mode: 'dropdown', options: ['auto', 'day', 'night'].map((v) => ({ value: v, label: t(`theme_${v}`) })) } },
